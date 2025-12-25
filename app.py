@@ -9,4 +9,4 @@ def index():
 @app.route('/add', methods=['POST'])
 def add():
     data = request.get_json(force=True)
-    return {"sum": data["a"] + data["b"]}
+    return {"sum": data["a"]  + data["b"]}

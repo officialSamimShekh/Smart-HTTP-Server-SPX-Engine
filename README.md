@@ -54,7 +54,7 @@ Design focus hai: *simplicity, adaptive scaling, aur zero signal dependency.*
 Example:
 
 ```bash
-python3 main.py --lode:app->app
+python3 main.py "--lode:app->app"
 ```
 
 Ye `app.py` file me defined `app()` function load karega.

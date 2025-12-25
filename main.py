@@ -1,4 +1,4 @@
-# smart_http_server.py
+# main.py
 import socket
 import time
 import traceback
@@ -8,7 +8,6 @@ import sys
 import io
 import importlib
 import select
-import errno
 import threading
 from queue import Queue
 from multiprocessing import Process, Value
@@ -843,8 +842,10 @@ class MyWorkerManager(SPM):
         if app:
             self.server = HTTPServer()
             self.server.set_app(app)
+        else:
+            print("Faild to lode wsgi app, exit.")
+            sys.exit(0)
         super().__init__(spms)
-    
     def worker(self):
         self.server.server_worker_start(self)
         sys.exit(0)
